@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<p class="back"><a href="{{ '/' | relative_url }}">All papers</a></p>
+<p class="meta"><span class="cat">{{ page.category }}</span> &middot; {{ page.kind }} &middot; {{ page.minutes }} min read</p>
+<h1>{{ page.title }}</h1>
+<p class="lede">{{ page.summary }}</p>
+{% if page.stat %}<div class="stat"><div class="v">{{ page.stat }}</div><div class="l">{{ page.stat_label }}</div></div>
+{% endif %}
+<div class="paper-meta">
+<div class="t">{{ page.paper_title }}</div>
+<div class="j">{{ page.citation | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+<div><a href="https://doi.org/{{ page.doi }}">doi:{{ page.doi }}</a></div>
+<div class="chk">{{ page.checked }}</div>
+</div>
+
+<blockquote>&ldquo;{{ page.quote }}&rdquo;<cite>From the paper</cite></blockquote>
+<div class="plain"><div class="lbl">In plain words</div><p>{{ page.plain }}</p></div>
+
+{{ content }}
+
+{% assign papers = site.papers | sort: "order" %}{% assign next = papers | first %}{% for p in papers %}{% if p.order > page.order %}{% assign next = p %}{% break %}{% endif %}{% endfor %}
+<div class="next">
+<a class="button" href="https://doi.org/{{ page.doi }}">Read the paper</a>
+<a href="{{ next.url | relative_url }}">Next: {{ next.title }}</a>
+</div>

@@ -1,0 +1,21 @@
+# GitHub Pages reads this file and builds the site after every commit to main.
+title: nobomb
+url: https://gisc.github.io
+baseurl: /nobomb
+image_alt: Illustration of a printed page of dense grey type with one line picked out in teal, and a pencil beside it
+
+# Each Markdown file in _papers/ becomes <file name>.html.
+collections:
+  papers:
+    output: true
+    permalink: /:name.html
+
+defaults:
+  - scope: { path: "", type: papers }
+    values: { layout: paper }
+
+# Keep straight quotes and apostrophes as typed.
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+exclude: [README.md, LICENSE, LICENSE-content.md, Gemfile, Gemfile.lock, vendor]
