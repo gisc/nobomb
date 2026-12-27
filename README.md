@@ -14,27 +14,51 @@ The name shortens his word for the problem. He sets a bombastic sentence against
 
 Live at https://gisc.github.io/nobomb/
 
-- `index.html` — the home page: the start-here card, how an entry works, and the seven papers.
-- `attention.html` — the start-here explainer of "Attention Is All You Need", written for younger readers, with cartoon illustrations and one tap-to-see demo.
-- `about.html` — the motivation, what each entry gives you, and what the site will not do.
-- `<slug>.html` — one page per paper: what they did, what they found, a test to try, and what the study does not prove.
-- `*.jpg` — the illustrations, one per section of the explainer plus the home page hero.
+- `_papers/<slug>.md`: one Markdown file per paper. Each becomes `<slug>.html`.
+- `index.html`: the home page. The paper cards, topic filters and paper count come from `_papers/`.
+- `attention.html`: the start-here explainer of "Attention Is All You Need", written for younger readers, with cartoon illustrations and one tap-to-see demo.
+- `about.html`: the motivation, what each entry gives you, and what the site will not do.
+- `_layouts/`: the shared header, footer, link preview and paper template.
+- `site.css` and `site.js`: the styles, topic filter and demo.
+- `*.jpg`: the illustrations.
 
-The pages are generated from a single content file and a small build script, then committed here as plain HTML. Edit the content and rebuild rather than editing these pages by hand; the stylesheet and the filter script are inlined into each page so the site needs nothing else.
+## How the site is built
+
+GitHub Pages builds the site with Jekyll, which is built into Pages. Edit a file, commit to `main`, and the live site updates a few minutes later. There is nothing to install and no generated pages to commit, so small fixes can be made on github.com.
+
+To preview on your own computer, install Ruby, then run this from the repo folder:
+
+```
+gem install github-pages webrick
+jekyll serve
+```
+
+Then open http://localhost:4000/nobomb/.
 
 ## Adding a paper
 
-1. Add an entry to the content file: citation, one sentence from the abstract, a plain rewrite, what they did, what they found, what to try, what it does not prove.
-2. Copy the numbers from the paper, not from a summary.
-3. Rebuild, then read the page on a phone before committing.
+1. Copy the closest file in `_papers/` and rename it. The file name becomes the web address.
+2. Fill in the block between the `---` lines at the top:
+   - `title`, `summary` and `try` appear on the home page card. `title` and `summary` also head the paper's own page.
+   - `order` sets its place in the list and the "Next" link. Give each paper its own number.
+   - `category` is the topic filter. A new category adds its own filter button.
+   - `stat` and `stat_label` are the big number. Leave both out if the paper has no single number worth showing.
+   - `doi` is the bare DOI, without `https://doi.org/`.
+   - `checked` says what you checked the entry against: the full text or only the abstract.
+   - `quote` is one sentence from the paper, and `plain` is your rewrite of it.
+3. Write the sections below: what they did, what they found, what later research says, what to try, and what it does not prove.
+4. Copy the numbers from the paper, not from a summary.
+5. Search for repeats of the study and newer reviews before you publish, and link the ones that matter, especially if they disagree.
+6. Commit, then read the live page on a phone.
 
 ## Rules we hold ourselves to
 
 - Every entry links to the paper. If our summary and the paper disagree, the paper is right.
 - Where the full text was paywalled, the entry says so and stays with the abstract.
 - Observational studies are labelled, and effect sizes stay in.
+- If later research disagrees with a paper, the entry says so.
 - Weak results stay in. The growth mindset entry is here because the effect was small.
 
 ## Licence
 
-Code: MIT. The written summaries: CC BY 4.0, credit nobomb. The papers belong to their authors and publishers.
+Code: [MIT](LICENSE). The written summaries: [CC BY 4.0](LICENSE-content.md), credit nobomb. The papers belong to their authors and publishers.

@@ -22,10 +22,11 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; 
 a:hover { color: var(--teal-ink); }
 .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 header.top { border-bottom: 1px solid var(--hair); }
-header.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+header.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 6px; padding-bottom: 6px; }
 .brand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 21px; letter-spacing: -0.025em; text-decoration: none; }
 .brand span { color: var(--teal-ink); }
-nav.top a { color: var(--ink2); text-decoration: none; margin-left: 20px; font-size: 14px; }
+nav.top { display: flex; margin-right: -10px; }
+nav.top a { color: var(--ink2); text-decoration: none; padding: 10px; font-size: 14px; }
 nav.top a:hover { color: var(--ink); text-decoration: underline; }
 main { padding: 32px 0 24px; }
 h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 400; letter-spacing: -0.025em; margin: 0; }
@@ -74,7 +75,8 @@ li:first-child { margin-top: 0; }
 .next { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid var(--hair); margin-top: 36px; padding-top: 20px; font-size: 14px; }
 .button { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 11px 16px; border-radius: 4px; font-size: 14px; }
 .button:hover { background: #000; color: #fff; }
-.back { font-size: 14px; }
+.back { font-size: 14px; margin-top: 0; }
+.back a { display: inline-block; padding: 10px 0; }
 footer { border-top: 1px solid var(--hair); margin-top: 44px; padding: 20px 0 44px; color: var(--ink2); font-size: 13px; line-height: 1.6; }
 footer a { color: var(--ink2); }
 .skip { position: absolute; left: -9999px; }
