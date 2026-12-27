@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The paper that taught computers to look at every word at once | nobomb</title>
+<meta name="description" content="In 2017, eight researchers tried a simple idea: let every word look at every other word before it decides what the sentence means. That idea became the engine inside most chatbots today.">
+<meta property="og:title" content="The paper that taught computers to look at every word at once | nobomb">
+<meta property="og:description" content="In 2017, eight researchers tried a simple idea: let every word look at every other word before it decides what the sentence means. That idea became the engine inside most chatbots today.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23251f21'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23fff' text-anchor='middle'%3En.%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --ink: #251f21;
+  --ink2: #585254;
+  --hair: #eae9ea;
+  --sand: #f4efec;
+  --teal: #73a89a;
+  --teal-ink: #2f6f61;
+  --paper: #ffffff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--teal-ink); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+header.top { border-bottom: 1px solid var(--hair); }
+header.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.brand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 21px; letter-spacing: -0.025em; text-decoration: none; }
+.brand span { color: var(--teal-ink); }
+nav.top a { color: var(--ink2); text-decoration: none; margin-left: 20px; font-size: 14px; }
+nav.top a:hover { color: var(--ink); text-decoration: underline; }
+main { padding: 32px 0 24px; }
+h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 400; letter-spacing: -0.025em; margin: 0; }
+h1 { font-size: 30px; line-height: 1.2; }
+h2 { font-size: 21px; line-height: 1.3; margin-top: 36px; }
+h3 { font-size: 18px; line-height: 1.35; }
+p { margin: 12px 0 0; }
+.lede { font-size: 17px; line-height: 1.5; margin-top: 14px; }
+.meta { color: var(--ink2); font-size: 13px; margin-top: 16px; }
+.meta .cat { color: var(--ink2); }
+.hero { display: block; width: 100%; height: auto; border-radius: 12px; margin-top: 24px; background: var(--sand); }
+.how { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
+.how div { border-top: 1px solid var(--hair); padding-top: 12px; }
+.how h3 { font-size: 15px; font-family: inherit; letter-spacing: 0; font-weight: 600; }
+.how p { margin-top: 4px; color: var(--ink2); font-size: 14px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hair); background: #fff; color: var(--ink2); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--teal-ink); color: var(--teal-ink); background: #f4faf8; }
+.count { color: var(--ink2); font-size: 13px; margin-top: 10px; }
+.card { border-top: 1px solid var(--hair); padding: 20px 0 4px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card .one { margin-top: 6px; }
+.card .do { margin-top: 8px; font-size: 14px; color: var(--ink2); line-height: 1.5; }
+.card .do b { color: var(--ink); font-weight: 600; }
+.paper-meta { background: var(--sand); border-radius: 12px; padding: 16px 18px; margin-top: 26px; font-size: 14px; line-height: 1.5; }
+.paper-meta .t { font-weight: 600; }
+.paper-meta .j { color: var(--ink2); }
+.paper-meta a { word-break: break-word; }
+.paper-meta .chk { color: var(--ink2); font-size: 12px; margin-top: 10px; }
+blockquote { margin: 20px 0 0; padding: 0 0 0 16px; border-left: 1px solid var(--hair); color: var(--ink2); font-size: 15px; }
+blockquote cite { display: block; font-style: normal; font-size: 12px; margin-top: 8px; color: var(--ink2); }
+.plain { margin-top: 16px; border-left: 2px solid var(--teal); padding-left: 16px; }
+.plain .lbl, .label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+.plain p { margin-top: 6px; font-size: 17px; line-height: 1.45; }
+.stat { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.stat .v { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 36px; line-height: 1.05; color: var(--teal-ink); letter-spacing: -0.025em; }
+.stat .l { font-size: 13px; color: var(--ink2); margin-top: 8px; max-width: 30em; }
+ul, ol { margin: 12px 0 0; padding-left: 20px; }
+li { margin-top: 8px; }
+li:first-child { margin-top: 0; }
+.limits { background: var(--sand); border-radius: 12px; padding: 18px 20px; margin-top: 30px; }
+.limits h2 { margin-top: 0; font-size: 18px; }
+.limits ul { margin-top: 8px; }
+.limits li { color: var(--ink2); }
+.next { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid var(--hair); margin-top: 36px; padding-top: 20px; font-size: 14px; }
+.button { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 11px 16px; border-radius: 4px; font-size: 14px; }
+.button:hover { background: #000; color: #fff; }
+.back { font-size: 14px; }
+footer { border-top: 1px solid var(--hair); margin-top: 44px; padding: 20px 0 44px; color: var(--ink2); font-size: 13px; line-height: 1.6; }
+footer a { color: var(--ink2); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 10; }
+@media (min-width: 760px) {
+  h1 { font-size: 36px; }
+  .lede { font-size: 18px; }
+  .how { grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+  main { padding-top: 44px; }
+  .wrap { padding: 0 36px; }
+}
+.activity{margin:0 0 1.2em;padding-left:1.4em}
+.activity li{margin:0 0 .55em;line-height:1.55}
+.activity li::marker{color:#0f6f6a;font-weight:600}
+.start { display: block; border: 1px solid var(--hair); border-radius: 12px; padding: 20px; margin-top: 26px; text-decoration: none; color: inherit; }
+.start:hover { border-color: var(--teal-ink); }
+.start .kick { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-ink); }
+.start h2 { margin-top: 8px; font-size: 23px; }
+.start p { color: var(--ink2); font-size: 14px; }
+.start img { width: 100%; height: auto; border-radius: 8px; margin-top: 16px; }
+figure { margin: 22px 0 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--sand); }
+figcaption { font-size: 13px; color: var(--ink2); margin-top: 8px; line-height: 1.5; }
+.demo { margin-top: 20px; border: 1px solid var(--hair); border-radius: 12px; padding: 16px 18px; }
+.demo-line { font-size: 18px; line-height: 2; margin: 0; }
+.demo .w { font: inherit; color: var(--ink); background: none; border: 0; padding: 1px 2px; }
+.demo .w.target { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--teal-ink); cursor: pointer; }
+.demo.on .w { opacity: var(--w, 0.12); transition: opacity 0.2s ease; }
+.demo.on .w.target { opacity: 1; }
+.demo-note { font-size: 13px; color: var(--ink2); margin-top: 12px; line-height: 1.5; }
+.demo-note output { color: var(--ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">no<span>bomb</span></a>
+<nav class="top" aria-label="Site"><a href="attention.html">Start here</a><a href="index.html#papers">Papers</a><a href="about.html">Motivation</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="back"><a href="index.html">All papers</a></p>
+<p class="meta"><span class="cat">Start here</span> &middot; For younger readers, and anyone who wants the idea without the maths &middot; 7 min read</p>
+<h1>The paper that taught computers to look at every word at once</h1>
+<p class="lede">In 2017, eight researchers tried a simple idea: let every word look at every other word before it decides what the sentence means. That idea became the engine inside most chatbots today.</p>
+
+<div class="paper-meta">
+<div class="t">Attention Is All You Need</div>
+<div class="j">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser and Illia Polosukhin. <em>Advances in Neural Information Processing Systems 30 (NeurIPS 2017)</em>, 2017. arXiv:1706.03762.</div>
+<div><a href="https://arxiv.org/abs/1706.03762">arxiv.org/abs/1706.03762</a></div>
+<div class="chk">Checked against the abstract and the full text of version 5.</div>
+</div>
+
+<h2>The old way: a whisper down the line</h2>
+<p>Older translation programs read a sentence the way a message travels down a line of children. Word one goes in, then word two, then word three. Each step has to remember what came before it.</p>
+<p>That works for short sentences. In a long one, the beginning gets fuzzy by the time the end arrives. And the line cannot hurry, because each child has to wait for the one before.</p>
+<figure><img src="att-line.jpg" width="1400" height="1050" alt="Each child hears only the child before. By the end of the line, the message has changed." loading="lazy"><figcaption>Each child hears only the child before. By the end of the line, the message has changed.</figcaption></figure>
+<h2>The new idea: let everyone look at the whole board</h2>
+<p>The eight researchers tried something else. Instead of passing a message down a line, they let every word look at the whole sentence at the same time.</p>
+<p>Each word asks a question: which other words matter to me? Then it takes a lot from the words that matter most, and a little from the rest.</p>
+<p>They called this attention. The title of the paper says the rest: Attention Is All You Need.</p>
+<figure><img src="att-board.jpg" width="1400" height="1050" alt="Everyone sees the whole board at once, not just the child next to them." loading="lazy"><figcaption>Everyone sees the whole board at once, not just the child next to them.</figcaption></figure>
+<h2>What attention looks like</h2>
+<p>Read this sentence: The cat sat on the mat because it was tired.</p>
+<p>What does it mean? Not the mat. The cat.</p>
+<p>A computer has to work that out from the other words. So it gives every word a score: how much should I pay attention to you? Here is a made-up version of those scores. Tap the word it.</p>
+<div class="demo" id="attn-demo">
+<p class="demo-line"><span class="w" style="--w:.08">The</span> <span class="w" style="--w:1">cat</span> <span class="w" style="--w:.1">sat</span> <span class="w" style="--w:.08">on</span> <span class="w" style="--w:.08">the</span> <span class="w" style="--w:.22">mat</span> <span class="w" style="--w:.1">because</span> <button class="w target" type="button" aria-pressed="false">it</button> <span class="w" style="--w:.18">was</span> <span class="w" style="--w:.5">tired</span></p>
+<p class="demo-note">Darker means more attention. Tap <b>it</b> to see the scores. These numbers are made up for the example; a real model learns them from millions of sentences.<br><output id="attn-out"></output></p>
+</div>
+<h2>Your turn: a new sentence</h2>
+<p>Here is a sentence you have not seen before. Read it once, slowly: The dog chased the ball because it was bouncing.</p>
+<p>What does it mean here, the dog or the ball? Decide before you read on.</p>
+<ol class="activity"><li>Say your answer out loud: the dog, or the ball.</li><li>Point at the word that decided it for you.</li><li>Change that one word to sleepy. Read the sentence again. Does your answer change?</li><li>Say which word changed your answer, and why that word and not another one.</li></ol>
+<p>Both answers can be argued, so nobody is marked wrong. What counts is naming the word you used. That is the whole idea: a word does not just sit in a sentence, it looks around at the others and weighs what it sees.</p>
+<h2>Eight pairs of eyes</h2>
+<p>One pair of eyes is not enough. A word might need to know who did something, what a pronoun points to, and whether it already happened.</p>
+<p>So the paper used eight sets of scores at once. It called them heads. Each head can learn to look for something different, and at the end their notes are combined into one note.</p>
+<p>The paper used eight heads. Later models use many more.</p>
+<figure><img src="att-heads.jpg" width="1400" height="1050" alt="Different children look for different things, and their notes are combined into one." loading="lazy"><figcaption>Different children look for different things, and their notes are combined into one.</figcaption></figure>
+<h2>Where is the word sitting?</h2>
+<p>If every word looks at every other word, the order gets lost. Cat sat mat and mat sat cat would look the same.</p>
+<p>So each word gets a tag for its place in the line, like the number on a chair. The paper calls this a positional encoding. In plain words: seat numbers.</p>
+<figure><img src="att-seats.jpg" width="1400" height="1050" alt="Seat tags keep the order, even when everyone looks at everyone at once." loading="lazy"><figcaption>Seat tags keep the order, even when everyone looks at everyone at once.</figcaption></figure>
+<h2>A tower of desks</h2>
+<p>One round of looking is not enough either. The paper stacked six of these blocks on top of each other, in both halves of the machine.</p>
+<p>Think of a tower of desks. Each desk reads the note, adds what it noticed, and passes it up. By the top desk the note says much more than the sentence did.</p>
+<p>Each block also does a second job on every word on its own, without looking at the others. The paper calls it a feed-forward network. In plain words: a small thinking step at each desk.</p>
+<figure><img src="att-desks.jpg" width="1400" height="1050" alt="Each desk reads the note, improves it, and passes it up." loading="lazy"><figcaption>Each desk reads the note, improves it, and passes it up.</figcaption></figure>
+<h2>A reader and a writer</h2>
+<p>The machine has two halves. The reader half goes through the English sentence and writes notes about it.</p>
+<p>The writer half produces the German, one word at a time. Before each word it looks back at the notes. It is not allowed to peek at words it has not written yet.</p>
+<figure><img src="att-writer.jpg" width="1400" height="1050" alt="One half reads and takes notes. The other half writes, looking back at the notes." loading="lazy"><figcaption>One half reads and takes notes. The other half writes, looking back at the notes.</figcaption></figure>
+<h2>What happened next</h2>
+<p>The results were strong for 2017. On English to German the model scored 28.4, more than 2 points above the best result at the time. On English to French it scored 41.8, after training for three and a half days on eight graphics cards.</p>
+<p>The introduction of the paper puts the training time at twelve hours on eight graphics cards. Either way, it was much less work than the older machines needed.</p>
+<p>The bigger effect came later. Most chat assistants today are built on this design. The T in GPT stands for Transformer.</p>
+<h2>What the paper did not do</h2>
+<p>It did not build a chatbot. It translated sentences and parsed grammar, and it was tested on those tasks.</p>
+<p>Nobody can say exactly what a model like this understands. What we can say is that it learned which words to pay attention to, from a very large number of examples.</p>
+<p>And it did not invent attention on its own. Earlier work had used it inside other designs, and the paper cites that work.</p>
+<p>What the paper showed is that the two older ways of passing information between words could be dropped. One passed a message down the line, one word after another; the paper calls that recurrence. The other slid a small window along the sentence; the paper calls that convolution. Attention took their place. Each block still has its small thinking step at every desk, so the title is about how words pass information to each other, not about the whole machine.</p>
+
+<div class="limits">
+<h2>What this page does not claim</h2>
+<ul><li>The paper reports translation scores and a grammar task, not understanding or conversation.</li><li>Its models were trained on very large collections of text, which a person could not read through.</li><li>The training figures are from 2017 hardware. Later models are much bigger and cost much more.</li></ul>
+</div>
+
+<div class="next">
+<a class="button" href="https://arxiv.org/abs/1706.03762">Read the paper</a>
+<a href="index.html#papers">More papers, for older readers</a>
+</div>
+</div></main>
+<footer><div class="wrap">
+<p>nobomb started 27 Dec 2026 after a post by <a href="https://www.facebook.com/share/1BYDZBtSQ8/">Jack Sim</a> on how academic writing hides simple ideas. Every entry links to its paper. If a number here is wrong, the paper wins.</p>
+<p>Corrections and additions: <a href="https://github.com/gisc/nobomb/issues">open an issue</a>. Written with AI help and checked against each paper.</p>
+</div></footer>
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var count = document.getElementById('count');
+  function apply(cat) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = cat === 'all' || card.getAttribute('data-cat') === cat;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(chip.getAttribute('data-cat') === cat));
+    });
+    if (count) count.textContent = shown + (shown === 1 ? ' paper' : ' papers');
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { apply(chip.getAttribute('data-cat')); });
+  });
+})();
+(function () {
+  var demo = document.getElementById('attn-demo');
+  if (!demo) return;
+  var btn = demo.querySelector('.target');
+  var out = document.getElementById('attn-out');
+  btn.addEventListener('click', function () {
+    var on = demo.classList.toggle('on');
+    btn.setAttribute('aria-pressed', String(on));
+    if (out) out.textContent = on ? 'it pays the most attention to cat, some to tired, a little to mat, and almost none to the rest.' : '';
+  });
+})();
+</script>
+</body>
+</html>
